@@ -2,7 +2,7 @@
 # This file is distributed under the MIT license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Woo Wholesale Pro 1.1.0\n"
+"Project-Id-Version: Woo Wholesale Pro 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/zauni1984/woo-wholesale/issues\n"
 "POT-Creation-Date: 2026-10-02 12:00+0000\n"
 "PO-Revision-Date: 2026-10-02 12:00+0000\n"
@@ -1097,3 +1097,21 @@ msgstr "Der Höchstaufschlag darf nicht negativ sein – das würde den Partner 
 
 msgid "The recommended markup must not be higher than the highest allowed markup."
 msgstr "Der empfohlene Aufschlag darf nicht höher sein als der Höchstaufschlag."
+
+msgid "Free shipping"
+msgstr "Versandkostenfrei"
+
+msgid "Products of the ticked shipping classes ship for free. Everything else in the cart is charged as usual."
+msgstr "Artikel der angekreuzten Versandklassen kosten für diese Rolle keinen Versand. Alles andere im Warenkorb wird wie gewohnt berechnet."
+
+msgid "Only for deliveries to"
+msgstr "Nur bei Lieferung nach"
+
+msgid "Country codes separated by commas, for example DE, AT. Leave empty for all countries."
+msgstr "Länderkürzel mit Komma getrennt, zum Beispiel DE, AT. Leer lassen für alle Länder."
+
+msgid "Please enter the countries for free shipping as two-letter codes, for example DE, AT."
+msgstr "Bitte gib die Länder für den kostenlosen Versand als zweistellige Kürzel ein, zum Beispiel DE, AT."
+
+msgid "%s (free shipping)"
+msgstr "%s (versandkostenfrei)"

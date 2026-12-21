@@ -12,7 +12,7 @@ Rollenbasierte Großhandelspreise für WooCommerce. Ein eigenständiges Premium-
 
 ### Rollen
 - Beliebig viele Großhandelsrollen. Jede Rolle ist eine echte WordPress-Benutzerrolle (nur `read`-Berechtigung) und wird wie gewohnt unter *Benutzer → Bearbeiten* zugewiesen.
-- Pro Rolle: shopweiter Rabatt, Zweitpreis (Netto oder Brutto daneben), Steueranzeige (inkl./exkl.), Mindestbestellwert, Gutscheine sperren, Sichtbarkeit der Felder im Produkt-Editor, Staffeltabelle ein/aus.
+- Pro Rolle: shopweiter Rabatt, Zweitpreis (Netto oder Brutto daneben), Steueranzeige (inkl./exkl.), Mindestbestellwert, Gutscheine sperren, versandkostenfreie Versandklassen (auf Länder begrenzbar), Sichtbarkeit der Felder im Produkt-Editor, Staffeltabelle ein/aus.
 - Bestehende Rollen (z. B. `wholesale_customer` von Wholesale Suite) können mit demselben Schlüssel übernommen werden, die Benutzer behalten ihre Zuordnung.
 
 ### Preise
@@ -239,6 +239,8 @@ Die Rollenkonfiguration selbst wird nicht über MCP geschrieben, ist für das Ve
 | `show_in_product` | Preisfelder dieser Rolle im Produkt-Editor anzeigen |
 | `disable_coupons` | Gutscheine für diese Rolle sperren |
 | `min_order_amount` | Mindestbestellwert (`''` = keiner) |
+| `free_shipping_classes` | IDs der Versandklassen, die für die Rolle versandkostenfrei sind (`array()` = keine) |
+| `free_shipping_countries` | Länderkürzel, für die das gilt (`array()` = alle) |
 | `show_tiers` | Staffeltabelle auf der Produktseite anzeigen |
 
 ### Typischer Ablauf

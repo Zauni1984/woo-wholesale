@@ -151,6 +151,18 @@ $wwpro_form     = $wwpro_is_new ? WWPro_Roles::defaults() : $wwpro_editing;
 						</td>
 					</tr>
 					<tr>
+						<th><?php esc_html_e( 'Free shipping', 'woo-wholesale' ); ?></th>
+						<td>
+							<?php foreach ( WC()->shipping()->get_shipping_classes() as $wwpro_class ) : ?>
+								<label><input type="checkbox" name="role[free_shipping_classes][]" value="<?php echo esc_attr( $wwpro_class->term_id ); ?>" <?php checked( in_array( (int) $wwpro_class->term_id, array_map( 'intval', (array) $wwpro_form['free_shipping_classes'] ), true ) ); ?> /> <?php echo esc_html( $wwpro_class->name ); ?></label><br>
+							<?php endforeach; ?>
+							<p class="description"><?php esc_html_e( 'Products of the ticked shipping classes ship for free. Everything else in the cart is charged as usual.', 'woo-wholesale' ); ?></p>
+							<label for="wwpro-role-free-countries"><?php esc_html_e( 'Only for deliveries to', 'woo-wholesale' ); ?></label>
+							<input type="text" id="wwpro-role-free-countries" name="role[free_shipping_countries]" class="small-text" value="<?php echo esc_attr( implode( ', ', (array) $wwpro_form['free_shipping_countries'] ) ); ?>" placeholder="DE" />
+							<p class="description"><?php esc_html_e( 'Country codes separated by commas, for example DE, AT. Leave empty for all countries.', 'woo-wholesale' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th><?php esc_html_e( 'Options', 'woo-wholesale' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="role[show_in_product]" value="yes" <?php checked( 'yes', $wwpro_form['show_in_product'] ); ?> /> <?php esc_html_e( 'Show price and discount fields for this role in the product editor', 'woo-wholesale' ); ?></label><br>

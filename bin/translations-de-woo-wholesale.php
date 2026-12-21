@@ -174,4 +174,12 @@ return array(
 	'Too many failed authentication attempts. Please try again later.' => 'Zu viele fehlgeschlagene Anmeldeversuche. Bitte versuche es später erneut.',
 	'Unknown or revoked partner key.'                  => 'Unbekannter oder widerrufener Partnerschlüssel.',
 	'This partner is configured as a Shopify shop and cannot use the pull API.' => 'Dieser Partner ist als Shopify-Shop eingerichtet und kann die Abhol-API nicht nutzen.',
+
+	// Free shipping per role.
+	'%s (free shipping)'                               => '%s (versandkostenfrei)',
+	'Please enter the countries for free shipping as two-letter codes, for example DE, AT.' => 'Bitte gib die Länder für den kostenlosen Versand als zweistellige Kürzel ein, zum Beispiel DE, AT.',
+	'Free shipping'                                    => 'Versandkostenfrei',
+	'Products of the ticked shipping classes ship for free. Everything else in the cart is charged as usual.' => 'Artikel der angekreuzten Versandklassen kosten für diese Rolle keinen Versand. Alles andere im Warenkorb wird wie gewohnt berechnet.',
+	'Only for deliveries to'                           => 'Nur bei Lieferung nach',
+	'Country codes separated by commas, for example DE, AT. Leave empty for all countries.' => 'Länderkürzel mit Komma getrennt, zum Beispiel DE, AT. Leer lassen für alle Länder.',
 );

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 – 2026-12-21
+
+- **Versandkostenfrei je Großhandelsrolle:** In der Rolle lassen sich Versandklassen ankreuzen, die für diese Rolle keinen Versand kosten, auf Wunsch nur für bestimmte Lieferländer. Die freien Artikel bilden an der Kasse eine eigene Sendung mit 0 €, alle anderen Artikel werden nur nach ihrem eigenen Gewicht berechnet (auch mit den Regeln von Shiptastic/Germanized).
+- Partner-Plugin: nur die Versionsnummer, keine Änderung an der Funktion.
+
 ## 1.1.0 – 2026-10-02
 
 Ab dieser Version gehören **zwei Plugins** zusammen, immer in derselben Version:
