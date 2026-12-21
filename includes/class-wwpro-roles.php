@@ -63,6 +63,10 @@ class WWPro_Roles {
 			'min_order_amount' => '',
 			// Show tier table on product pages for this role.
 			'show_tiers'       => 'yes',
+			// Shipping class IDs that ship for free (empty = none).
+			'free_shipping_classes'   => array(),
+			// Countries the free shipping is limited to (empty = all).
+			'free_shipping_countries' => array(),
 		);
 	}
 
@@ -221,6 +225,22 @@ class WWPro_Roles {
 
 		$min = isset( $raw['min_order_amount'] ) ? self::to_decimal( $raw['min_order_amount'] ) : '';
 		$clean['min_order_amount'] = ( '' !== $min && is_numeric( $min ) && (float) $min > 0 ) ? (string) (float) $min : '';
+
+		if ( ! empty( $raw['free_shipping_classes'] ) ) {
+			$clean['free_shipping_classes'] = array_values( array_unique( array_filter( array_map( 'absint', (array) $raw['free_shipping_classes'] ) ) ) );
+		}
+
+		if ( ! empty( $raw['free_shipping_countries'] ) ) {
+			$countries = is_array( $raw['free_shipping_countries'] ) ? implode( ',', $raw['free_shipping_countries'] ) : (string) $raw['free_shipping_countries'];
+			$countries = preg_split( '/[^A-Z]+/', strtoupper( $countries ), -1, PREG_SPLIT_NO_EMPTY );
+			foreach ( $countries as $country ) {
+				// A typo must not silently turn the limit into "all countries".
+				if ( 2 !== strlen( $country ) ) {
+					return new WP_Error( 'wwpro_invalid_country', __( 'Please enter the countries for free shipping as two-letter codes, for example DE, AT.', 'woo-wholesale' ) );
+				}
+			}
+			$clean['free_shipping_countries'] = array_values( array_unique( $countries ) );
+		}
 
 		return $clean;
 	}

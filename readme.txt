@@ -6,7 +6,7 @@ Tested up to: 6.8
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -32,6 +32,9 @@ Role-based wholesale pricing for WooCommerce with per-product prices, category a
 3. Assign a wholesale role to a user under Users > Edit user.
 
 == Changelog ==
+
+= 1.2.0 =
+* Free shipping per wholesale role: tick the shipping classes that ship for free and optionally limit it to countries. Other items in the cart are charged by their own weight.
 
 = 1.1.0 =
 * New companion plugin "Woo Wholesale Partner" for partner shops: it pulls products, images and purchase prices from this shop, protects the fields the supplier maintains, adds the partner's own percentage markup per category or for everything, and retries missing images in the background. Both plugins carry the same version and belong together.

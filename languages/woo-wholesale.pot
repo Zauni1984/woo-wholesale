@@ -2,7 +2,7 @@
 # This file is distributed under the MIT license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Woo Wholesale Pro 1.1.0\n"
+"Project-Id-Version: Woo Wholesale Pro 1.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/zauni1984/woo-wholesale/issues\n"
 "POT-Creation-Date: 2026-10-02 12:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -1091,4 +1091,22 @@ msgid "The highest markup cannot be negative - that would force the partner to s
 msgstr ""
 
 msgid "The recommended markup must not be higher than the highest allowed markup."
+msgstr ""
+
+msgid "Free shipping"
+msgstr ""
+
+msgid "Products of the ticked shipping classes ship for free. Everything else in the cart is charged as usual."
+msgstr ""
+
+msgid "Only for deliveries to"
+msgstr ""
+
+msgid "Country codes separated by commas, for example DE, AT. Leave empty for all countries."
+msgstr ""
+
+msgid "Please enter the countries for free shipping as two-letter codes, for example DE, AT."
+msgstr ""
+
+msgid "%s (free shipping)"
 msgstr ""
