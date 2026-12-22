@@ -48,6 +48,9 @@ class WWPro_Visibility {
 		// Germanized: unit price, deposit, tax and shipping note next to the price.
 		add_filter( 'woocommerce_gzd_hide_unit_text', array( __CLASS__, 'filter_to_true' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_gzd_hide_deposit_amount_text', array( __CLASS__, 'filter_to_true' ), PHP_INT_MAX );
+		// Variable and grouped products do not ask woocommerce_gzd_hide_unit_text.
+		add_filter( 'woocommerce_gzd_unit_price_html', array( __CLASS__, 'filter_to_empty' ), PHP_INT_MAX );
+		add_filter( 'woocommerce_gzd_deposit_amount_html', array( __CLASS__, 'filter_to_empty' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_gzd_product_tax_info', array( __CLASS__, 'filter_to_empty' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_gzd_shipping_costs_text', array( __CLASS__, 'filter_to_empty' ), PHP_INT_MAX );
 

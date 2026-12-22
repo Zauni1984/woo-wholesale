@@ -82,7 +82,7 @@ class WWPro_Install {
 			self::upgrade_to_101();
 		}
 
-		if ( version_compare( $stored, '1.3.0', '<' ) ) {
+		if ( version_compare( $stored, '1.3.1', '<' ) ) {
 			// Pages and search results cached by an older version still show prices.
 			WWPro_Settings::bump_cache_version();
 		}

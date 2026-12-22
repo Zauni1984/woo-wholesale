@@ -198,7 +198,7 @@ function wwpro_build_l10n( array $messages, $domain, $locale, $project ) {
 		. $locale . "','project-id-version'=>'" . $project . "','messages'=>[" . implode( ',', $pairs ) . "]];\n";
 }
 
-$version  = '1.3.0';
+$version  = '1.3.1';
 $exit     = 0;
 $today    = '2026-10-02 12:00+0000';
 

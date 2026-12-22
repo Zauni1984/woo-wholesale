@@ -2,7 +2,7 @@
 # This file is distributed under the MIT license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Woo Wholesale Pro 1.3.0\n"
+"Project-Id-Version: Woo Wholesale Pro 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/zauni1984/woo-wholesale/issues\n"
 "POT-Creation-Date: 2026-10-02 12:00+0000\n"
 "MIME-Version: 1.0\n"
