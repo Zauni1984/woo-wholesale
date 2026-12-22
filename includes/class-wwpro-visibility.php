@@ -28,6 +28,8 @@ class WWPro_Visibility {
 	 * Register hooks.
 	 */
 	public static function init() {
+		add_action( 'wp_head', array( __CLASS__, 'authenticate_filter_requests' ), 1 );
+
 		if ( self::MODE_ALL === self::mode() ) {
 			return;
 		}
@@ -360,6 +362,48 @@ class WWPro_Visibility {
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Let BlockSocial Filters load products as the logged-in user.
+	 *
+	 * Filtering, sorting and "load more" fetch the product grid over REST without
+	 * a nonce, so WordPress answers as if a guest had asked: no wholesale prices,
+	 * or no prices at all. Pages for logged-in users are never cached, so the
+	 * nonce printed here is always their own.
+	 */
+	public static function authenticate_filter_requests() {
+		if ( ! function_exists( 'bsf' ) || ! is_user_logged_in() ) {
+			return;
+		}
+		if ( self::MODE_ALL === self::mode() && ! WWPro_Pricing::current_role() ) {
+			return;
+		}
+
+		$data = wp_json_encode(
+			array(
+				'url'   => rest_url( 'blocksocial-filters/v1/filter' ),
+				'nonce' => wp_create_nonce( 'wp_rest' ),
+			)
+		);
+
+		wp_print_inline_script_tag(
+			'( function ( data ) {
+	var original = window.fetch;
+	if ( ! original ) {
+		return;
+	}
+	window.fetch = function ( input, init ) {
+		if ( typeof input === "string" && input.indexOf( data.url ) === 0 ) {
+			init = Object.assign( {}, init );
+			init.headers = new Headers( init.headers || {} );
+			init.headers.set( "X-WP-Nonce", data.nonce );
+		}
+		return original.call( window, input, init );
+	};
+}( ' . $data . ' ) );',
+			array( 'id' => 'wwpro-filter-auth' )
+		);
 	}
 
 	/**

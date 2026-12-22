@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 – 2026-12-22
+
+- **Fix:** Artikel, die BlockSocial Filters nachlädt (Filtern, Sortieren, Weiterblättern), wurden immer wie für einen Gast ausgegeben. Shop-Manager und Händler sahen dort keine Preise bzw. nicht ihre eigenen. Die Anfrage läuft jetzt mit der Anmeldung des Benutzers.
+- Partner-Plugin: nur die Versionsnummer, keine Änderung an der Funktion.
+
 ## 1.3.1 – 2026-12-22
 
 - **Fix:** Der Grundpreis (Germanized) von Artikeln mit Varianten und gruppierten Artikeln blieb sichtbar, obwohl die Preise versteckt waren.
