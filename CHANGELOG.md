@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.2 – 2026-12-22
+
+- **Fix:** Artikel, die BlockSocial Filters nachlädt (Filtern, Sortieren, Weiterblättern), wurden immer wie für einen Gast ausgegeben. Shop-Manager und Händler sahen dort keine Preise bzw. nicht ihre eigenen. Die Anfrage läuft jetzt mit der Anmeldung des Benutzers.
+- Partner-Plugin: nur die Versionsnummer, keine Änderung an der Funktion.
+
+## 1.3.1 – 2026-12-22
+
+- **Fix:** Der Grundpreis (Germanized) von Artikeln mit Varianten und gruppierten Artikeln blieb sichtbar, obwohl die Preise versteckt waren.
+- Nach dem Update werden Seiten-Cache und Such-Cache einmal geleert.
+- Partner-Plugin: nur die Versionsnummer, keine Änderung an der Funktion.
+
+## 1.3.0 – 2026-12-22
+
+- **Preise verstecken:** Unter *Einstellungen → Sichtbarkeit der Preise* lässt sich festlegen, wer Preise sieht und bestellen kann: alle, alle angemeldeten Kunden oder nur Kunden mit Großhandelsrolle. Alle anderen sehen statt des Preises einen Hinweis und statt des Warenkorb-Knopfs einen Link zur Anmeldung. Das gilt auch für Varianten, Suche (Advanced Woo Search), Preisfilter (BlockSocial Filters), Sortierung nach Preis, Grundpreis (Germanized), strukturierte Daten, Analyse-Skripte und die Store API. Standard bleibt „alle“.
+- **Sicherheit:** Großhandelspreise und -rabatte waren über die WordPress-REST-API (`wp/v2/product`, `wp/v2/product_cat`) ohne Anmeldung lesbar. Sie werden jetzt nur noch an Benutzer ausgegeben, die das Produkt bearbeiten dürfen.
+- Nach dem Update werden Seiten-Cache und Such-Cache einmal geleert.
+- Partner-Plugin: nur die Versionsnummer, keine Änderung an der Funktion.
+
 ## 1.2.0 – 2026-12-21
 
 - **Versandkostenfrei je Großhandelsrolle:** In der Rolle lassen sich Versandklassen ankreuzen, die für diese Rolle keinen Versand kosten, auf Wunsch nur für bestimmte Lieferländer. Die freien Artikel bilden an der Kasse eine eigene Sendung mit 0 €, alle anderen Artikel werden nur nach ihrem eigenen Gewicht berechnet (auch mit den Regeln von Shiptastic/Germanized).

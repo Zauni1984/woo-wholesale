@@ -48,6 +48,8 @@ class WWPro_Cache {
 		$role = WWPro_Pricing::current_role();
 		if ( $role ) {
 			$vary['wwpro_role'] = $role;
+		} elseif ( is_user_logged_in() && WWPro_Visibility::MODE_ALL !== WWPro_Visibility::mode() ) {
+			$vary['wwpro_prices'] = WWPro_Visibility::can_view_prices() ? 'visible' : 'hidden';
 		}
 
 		return $vary;
@@ -61,7 +63,10 @@ class WWPro_Cache {
 			return;
 		}
 
-		if ( ! WWPro_Pricing::current_role() ) {
+		$hides_prices = WWPro_Visibility::MODE_ALL !== WWPro_Visibility::mode();
+
+		// With hidden prices the public copy belongs to guests only.
+		if ( ! WWPro_Pricing::current_role() && ! ( $hides_prices && is_user_logged_in() ) ) {
 			return;
 		}
 
@@ -82,6 +87,9 @@ class WWPro_Cache {
 	 */
 	public static function purge_page_cache() {
 		do_action( 'litespeed_purge_all' );
+
+		// Advanced Woo Search keeps finished results, prices included.
+		do_action( 'aws_cache_clear' );
 
 		if ( function_exists( 'rocket_clean_domain' ) ) {
 			rocket_clean_domain();

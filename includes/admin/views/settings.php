@@ -13,6 +13,31 @@ $wwpro_settings = WWPro_Settings::all();
 	<?php wp_nonce_field( 'wwpro_save_settings' ); ?>
 	<input type="hidden" name="action" value="wwpro_save_settings" />
 
+	<h2><?php esc_html_e( 'Price visibility', 'woo-wholesale' ); ?></h2>
+	<table class="form-table">
+		<tr>
+			<th><?php esc_html_e( 'Who sees prices and can order', 'woo-wholesale' ); ?></th>
+			<td>
+				<label><input type="radio" name="settings[price_visibility]" value="all" <?php checked( 'all', $wwpro_settings['price_visibility'] ); ?> /> <?php esc_html_e( 'Everyone', 'woo-wholesale' ); ?></label><br>
+				<label><input type="radio" name="settings[price_visibility]" value="logged_in" <?php checked( 'logged_in', $wwpro_settings['price_visibility'] ); ?> /> <?php esc_html_e( 'Every logged-in customer', 'woo-wholesale' ); ?></label><br>
+				<label><input type="radio" name="settings[price_visibility]" value="wholesale" <?php checked( 'wholesale', $wwpro_settings['price_visibility'] ); ?> /> <?php esc_html_e( 'Only customers with a wholesale role (approved accounts)', 'woo-wholesale' ); ?></label>
+				<p class="description"><?php esc_html_e( 'All other visitors can browse the catalog, but see a note instead of the price and cannot order. To approve an account, open Users → Edit user and pick a wholesale role.', 'woo-wholesale' ); ?></p>
+			</td>
+		</tr>
+		<tr>
+			<th><label for="wwpro-hidden-label"><?php esc_html_e( 'Text instead of the price', 'woo-wholesale' ); ?></label></th>
+			<td><input type="text" id="wwpro-hidden-label" name="settings[hidden_price_label]" class="regular-text" value="<?php echo esc_attr( $wwpro_settings['hidden_price_label'] ); ?>" placeholder="<?php esc_attr_e( 'Price after login', 'woo-wholesale' ); ?>" /></td>
+		</tr>
+		<tr>
+			<th><label for="wwpro-hidden-guest"><?php esc_html_e( 'Note for guests', 'woo-wholesale' ); ?></label></th>
+			<td><input type="text" id="wwpro-hidden-guest" name="settings[hidden_price_guest]" class="large-text" value="<?php echo esc_attr( $wwpro_settings['hidden_price_guest'] ); ?>" placeholder="<?php esc_attr_e( 'We only supply retailers and growers associations. Please log in to see prices and to order.', 'woo-wholesale' ); ?>" /></td>
+		</tr>
+		<tr>
+			<th><label for="wwpro-hidden-pending"><?php esc_html_e( 'Note for accounts without approval', 'woo-wholesale' ); ?></label></th>
+			<td><input type="text" id="wwpro-hidden-pending" name="settings[hidden_price_pending]" class="large-text" value="<?php echo esc_attr( $wwpro_settings['hidden_price_pending'] ); ?>" placeholder="<?php esc_attr_e( 'Your account has not been approved yet. Prices and orders are available as soon as we have checked your proof of business or association.', 'woo-wholesale' ); ?>" /></td>
+		</tr>
+	</table>
+
 	<h2><?php esc_html_e( 'Price calculation', 'woo-wholesale' ); ?></h2>
 	<table class="form-table">
 		<tr>

@@ -52,6 +52,12 @@ class WWPro_Settings {
 			'show_role_badge'          => 'no',
 			// Keep wholesale pages out of the public page cache (LiteSpeed, WP Rocket, ...).
 			'bypass_page_cache'        => 'yes',
+			// Who sees prices and can order: all | logged_in | wholesale (approved wholesale roles only).
+			'price_visibility'         => 'all',
+			// Texts shown in place of the price. Empty = built-in wording.
+			'hidden_price_label'       => '',
+			'hidden_price_guest'       => '',
+			'hidden_price_pending'     => '',
 			// Remove all plugin data when the plugin is deleted.
 			'delete_data_on_uninstall' => 'no',
 		);
@@ -110,6 +116,11 @@ class WWPro_Settings {
 		$clean['discount_base']  = ( isset( $raw['discount_base'] ) && 'current' === $raw['discount_base'] ) ? 'current' : 'regular';
 		$clean['multi_category'] = ( isset( $raw['multi_category'] ) && 'lowest' === $raw['multi_category'] ) ? 'lowest' : 'highest';
 		$clean['tier_qty_basis'] = ( isset( $raw['tier_qty_basis'] ) && 'product' === $raw['tier_qty_basis'] ) ? 'product' : 'line';
+
+		$clean['price_visibility'] = ( isset( $raw['price_visibility'] ) && in_array( $raw['price_visibility'], array( 'logged_in', 'wholesale' ), true ) ) ? $raw['price_visibility'] : 'all';
+		foreach ( array( 'hidden_price_label', 'hidden_price_guest', 'hidden_price_pending' ) as $key ) {
+			$clean[ $key ] = isset( $raw[ $key ] ) ? sanitize_text_field( $raw[ $key ] ) : '';
+		}
 
 		foreach ( array( 'secondary_net_label', 'secondary_gross_label' ) as $key ) {
 			$value = isset( $raw[ $key ] ) ? sanitize_text_field( $raw[ $key ] ) : '';

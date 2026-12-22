@@ -85,6 +85,7 @@ final class WWPro_Plugin {
 		WWPro_Frontend::init();
 		WWPro_Cart::init();
 		WWPro_Shipping::init();
+		WWPro_Visibility::init();
 
 		// Page caches must not hand a wholesale price to the wrong visitor.
 		WWPro_Cache::init();
@@ -135,6 +136,7 @@ final class WWPro_Plugin {
 		require_once WWPRO_PATH . 'includes/class-wwpro-cart.php';
 		require_once WWPRO_PATH . 'includes/class-wwpro-cache.php';
 		require_once WWPRO_PATH . 'includes/class-wwpro-shipping.php';
+		require_once WWPRO_PATH . 'includes/class-wwpro-visibility.php';
 		require_once WWPRO_PATH . 'includes/class-wwpro-importer.php';
 		require_once WWPRO_PATH . 'includes/class-wwpro-rest.php';
 		require_once WWPRO_PATH . 'includes/class-wwpro-abilities.php';

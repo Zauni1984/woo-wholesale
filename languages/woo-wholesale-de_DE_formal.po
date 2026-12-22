@@ -2,7 +2,7 @@
 # This file is distributed under the MIT license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Woo Wholesale Pro 1.2.0\n"
+"Project-Id-Version: Woo Wholesale Pro 1.3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/zauni1984/woo-wholesale/issues\n"
 "POT-Creation-Date: 2026-10-02 12:00+0000\n"
 "PO-Revision-Date: 2026-10-02 12:00+0000\n"
@@ -173,9 +173,6 @@ msgstr "Staffel entfernen"
 
 msgid "How prices are determined"
 msgstr "So werden Preise ermittelt"
-
-msgid "For a logged-in user with a wholesale role the plugin checks the following rules in this order and uses the first one that matches. Guests and customers without a wholesale role always see the normal store prices."
-msgstr "Für einen angemeldeten Benutzer mit Großhandelsrolle prüft das Plugin die folgenden Regeln in dieser Reihenfolge und verwendet die erste passende. Gäste und Kunden ohne Großhandelsrolle sehen immer die normalen Shop-Preise."
 
 msgid "Fixed wholesale price on the variation or product"
 msgstr "Fester Großhandelspreis an der Variante bzw. am Produkt"
@@ -1115,3 +1112,45 @@ msgstr "Bitte gib die Länder für den kostenlosen Versand als zweistellige Kür
 
 msgid "%s (free shipping)"
 msgstr "%s (versandkostenfrei)"
+
+msgid "For a logged-in user with a wholesale role the plugin checks the following rules in this order and uses the first one that matches. Guests and customers without a wholesale role see the normal store prices, unless prices are hidden from them in the settings."
+msgstr "Für einen angemeldeten Benutzer mit Großhandelsrolle prüft das Plugin die folgenden Regeln in dieser Reihenfolge und verwendet die erste passende. Gäste und Kunden ohne Großhandelsrolle sehen die normalen Shop-Preise, sofern die Preise für sie nicht in den Einstellungen ausgeblendet sind."
+
+msgid "Price visibility"
+msgstr "Sichtbarkeit der Preise"
+
+msgid "Who sees prices and can order"
+msgstr "Wer Preise sieht und bestellen kann"
+
+msgid "Everyone"
+msgstr "Alle Besucher"
+
+msgid "Every logged-in customer"
+msgstr "Alle angemeldeten Kunden"
+
+msgid "Only customers with a wholesale role (approved accounts)"
+msgstr "Nur Kunden mit Großhandelsrolle (freigeschaltete Konten)"
+
+msgid "All other visitors can browse the catalog, but see a note instead of the price and cannot order. To approve an account, open Users → Edit user and pick a wholesale role."
+msgstr "Alle anderen können das Sortiment ansehen, sehen aber statt des Preises einen Hinweis und können nicht bestellen. Zum Freischalten eines Kontos Benutzer → Benutzer bearbeiten öffnen und eine Großhandelsrolle auswählen."
+
+msgid "Text instead of the price"
+msgstr "Text statt des Preises"
+
+msgid "Price after login"
+msgstr "Preis nach Anmeldung"
+
+msgid "Note for guests"
+msgstr "Hinweis für Gäste"
+
+msgid "We only supply retailers and growers associations. Please log in to see prices and to order."
+msgstr "Wir beliefern nur Händler und Anbauvereinigungen. Preise und Bestellung nach der Anmeldung."
+
+msgid "Note for accounts without approval"
+msgstr "Hinweis für Konten ohne Freischaltung"
+
+msgid "Your account has not been approved yet. Prices and orders are available as soon as we have checked your proof of business or association."
+msgstr "Dieses Konto ist noch nicht freigeschaltet. Preise und Bestellungen sind möglich, sobald wir den Gewerbe- oder Vereinsnachweis geprüft haben."
+
+msgid "Log in or register"
+msgstr "Anmelden oder registrieren"

@@ -6,7 +6,7 @@ Tested up to: 6.8
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.1
-Stable tag: 1.2.0
+Stable tag: 1.3.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -32,6 +32,16 @@ Role-based wholesale pricing for WooCommerce with per-product prices, category a
 3. Assign a wholesale role to a user under Users > Edit user.
 
 == Changelog ==
+
+= 1.3.2 =
+* Fix: products loaded by BlockSocial Filters (filtering, sorting, load more) were rendered as for a guest, so shop managers and wholesale customers saw no prices.
+
+= 1.3.1 =
+* Fix: the Germanized unit price of variable and grouped products stayed visible when prices are hidden.
+
+= 1.3.0 =
+* Hide prices: choose whether everyone, only logged-in customers or only approved wholesale accounts can see prices and order. Everyone else sees a note with a login link.
+* Security: wholesale prices and discounts are no longer readable for guests through the WordPress REST API.
 
 = 1.2.0 =
 * Free shipping per wholesale role: tick the shipping classes that ship for free and optionally limit it to countries. Other items in the cart are charged by their own weight.

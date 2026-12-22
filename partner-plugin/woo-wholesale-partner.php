@@ -3,7 +3,7 @@
  * Plugin Name:          Woo Wholesale Partner
  * Plugin URI:           https://github.com/zauni1984/woo-wholesale
  * Description:          Companion plugin for partner shops: pulls products, images and wholesale prices from a shop running Woo Wholesale Pro, protects the data the supplier dictates and adds the partner's own percentage markup.
- * Version:              1.2.0
+ * Version:              1.3.2
  * Author:               Stefan Zaunreither
  * Author URI:           https://github.com/zauni1984
  * License:              MIT
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WWPART_VERSION', '1.2.0' );
+define( 'WWPART_VERSION', '1.3.2' );
 define( 'WWPART_FILE', __FILE__ );
 define( 'WWPART_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WWPART_URL', plugin_dir_url( __FILE__ ) );
