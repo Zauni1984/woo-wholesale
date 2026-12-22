@@ -6,7 +6,7 @@ Tested up to: 6.8
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -53,6 +53,9 @@ No, and the plugin has no setting for it. A supplier may set a maximum price and
 Prices are calculated from the purchase price and your markup. For a special price on a single article use a sale price: a sale price below the calculated price is left alone.
 
 == Changelog ==
+
+= 1.3.0 =
+* Version bump only, together with Woo Wholesale Pro 1.3.0.
 
 = 1.2.0 =
 * Version bump only, together with Woo Wholesale Pro 1.2.0.

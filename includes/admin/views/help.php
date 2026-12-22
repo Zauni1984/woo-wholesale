@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="wwpro-help">
 	<h2><?php esc_html_e( 'How prices are determined', 'woo-wholesale' ); ?></h2>
-	<p><?php esc_html_e( 'For a logged-in user with a wholesale role the plugin checks the following rules in this order and uses the first one that matches. Guests and customers without a wholesale role always see the normal store prices.', 'woo-wholesale' ); ?></p>
+	<p><?php esc_html_e( 'For a logged-in user with a wholesale role the plugin checks the following rules in this order and uses the first one that matches. Guests and customers without a wholesale role see the normal store prices, unless prices are hidden from them in the settings.', 'woo-wholesale' ); ?></p>
 	<ol>
 		<li><?php esc_html_e( 'Fixed wholesale price on the variation or product', 'woo-wholesale' ); ?></li>
 		<li><?php esc_html_e( 'Percentage discount on the variation or product', 'woo-wholesale' ); ?></li>

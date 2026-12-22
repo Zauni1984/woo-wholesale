@@ -182,4 +182,20 @@ return array(
 	'Products of the ticked shipping classes ship for free. Everything else in the cart is charged as usual.' => 'Artikel der angekreuzten Versandklassen kosten für diese Rolle keinen Versand. Alles andere im Warenkorb wird wie gewohnt berechnet.',
 	'Only for deliveries to'                           => 'Nur bei Lieferung nach',
 	'Country codes separated by commas, for example DE, AT. Leave empty for all countries.' => 'Länderkürzel mit Komma getrennt, zum Beispiel DE, AT. Leer lassen für alle Länder.',
+
+	// Price visibility.
+	'Price after login'                                => 'Preis nach Anmeldung',
+	'Your account has not been approved yet. Prices and orders are available as soon as we have checked your proof of business or association.' => 'Dieses Konto ist noch nicht freigeschaltet. Preise und Bestellungen sind möglich, sobald wir den Gewerbe- oder Vereinsnachweis geprüft haben.',
+	'We only supply retailers and growers associations. Please log in to see prices and to order.' => 'Wir beliefern nur Händler und Anbauvereinigungen. Preise und Bestellung nach der Anmeldung.',
+	'Log in or register'                               => 'Anmelden oder registrieren',
+	'Price visibility'                                 => 'Sichtbarkeit der Preise',
+	'Who sees prices and can order'                    => 'Wer Preise sieht und bestellen kann',
+	'Everyone'                                         => 'Alle Besucher',
+	'Every logged-in customer'                         => 'Alle angemeldeten Kunden',
+	'Only customers with a wholesale role (approved accounts)' => 'Nur Kunden mit Großhandelsrolle (freigeschaltete Konten)',
+	'All other visitors can browse the catalog, but see a note instead of the price and cannot order. To approve an account, open Users → Edit user and pick a wholesale role.' => 'Alle anderen können das Sortiment ansehen, sehen aber statt des Preises einen Hinweis und können nicht bestellen. Zum Freischalten eines Kontos Benutzer → Benutzer bearbeiten öffnen und eine Großhandelsrolle auswählen.',
+	'Text instead of the price'                        => 'Text statt des Preises',
+	'Note for guests'                                  => 'Hinweis für Gäste',
+	'Note for accounts without approval'               => 'Hinweis für Konten ohne Freischaltung',
+	'For a logged-in user with a wholesale role the plugin checks the following rules in this order and uses the first one that matches. Guests and customers without a wholesale role see the normal store prices, unless prices are hidden from them in the settings.' => 'Für einen angemeldeten Benutzer mit Großhandelsrolle prüft das Plugin die folgenden Regeln in dieser Reihenfolge und verwendet die erste passende. Gäste und Kunden ohne Großhandelsrolle sehen die normalen Shop-Preise, sofern die Preise für sie nicht in den Einstellungen ausgeblendet sind.',
 );

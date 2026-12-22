@@ -47,3 +47,19 @@
 .woocommerce-checkout .wwpro-secondary-price {
 	display: block;
 }
+.wwpro-price-hidden {
+	font-size: 0.85em;
+	font-weight: 600;
+}
+.wwpro-login-box {
+	margin: 1em 0;
+	padding: 1em 1.2em;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+.wwpro-login-box p {
+	margin: 0 0 0.8em;
+}
+.wwpro-login-box p:last-child {
+	margin-bottom: 0;
+}

@@ -47,6 +47,12 @@ class WWPro_Rest {
 		add_action( 'init', array( __CLASS__, 'register_meta' ), 20 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_fields' ) );
 
+		// WordPress checks the auth callback of meta on writes only, reads are public.
+		foreach ( self::POST_TYPES as $post_type ) {
+			add_filter( 'rest_prepare_' . $post_type, array( __CLASS__, 'protect_post_meta' ), 10, 2 );
+		}
+		add_filter( 'rest_prepare_product_cat', array( __CLASS__, 'protect_term_meta' ), 10, 2 );
+
 		// Keep prices correct when meta is written outside of the admin screens.
 		foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'post_meta_changed' ), 10, 3 );
@@ -54,6 +60,62 @@ class WWPro_Rest {
 		foreach ( array( 'added_term_meta', 'updated_term_meta', 'deleted_term_meta' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'term_meta_changed' ), 10, 3 );
 		}
+	}
+
+	/**
+	 * Remove wholesale meta from product responses unless the user may edit the product.
+	 *
+	 * @param WP_REST_Response $response Response.
+	 * @param WP_Post          $post     Post.
+	 * @return WP_REST_Response
+	 */
+	public static function protect_post_meta( $response, $post ) {
+		if ( ! self::can_edit_post_meta( false, '', $post->ID, get_current_user_id() ) ) {
+			self::strip_own_meta( $response );
+		}
+		return $response;
+	}
+
+	/**
+	 * Remove wholesale meta from category responses unless the user may manage categories.
+	 *
+	 * @param WP_REST_Response $response Response.
+	 * @param WP_Term          $term     Term.
+	 * @return WP_REST_Response
+	 */
+	public static function protect_term_meta( $response, $term ) {
+		if ( ! self::can_edit_term_meta( false, '', $term->term_id, get_current_user_id() ) ) {
+			self::strip_own_meta( $response );
+		}
+		return $response;
+	}
+
+	/**
+	 * Remove everything this plugin added to a REST response.
+	 *
+	 * @param WP_REST_Response $response Response.
+	 */
+	private static function strip_own_meta( $response ) {
+		if ( ! $response instanceof WP_REST_Response ) {
+			return;
+		}
+
+		$data = $response->get_data();
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+
+		unset( $data['wwpro_wholesale_prices'] );
+
+		if ( isset( $data['meta'] ) && is_array( $data['meta'] ) ) {
+			foreach ( array_keys( $data['meta'] ) as $key ) {
+				if ( self::is_own_key( $key ) ) {
+					unset( $data['meta'][ $key ] );
+				}
+			}
+		}
+
+		$response->set_data( $data );
 	}
 
 	/**
@@ -203,7 +265,7 @@ class WWPro_Rest {
 		$product_id = isset( $object['id'] ) ? (int) $object['id'] : 0;
 		$product    = $product_id ? wc_get_product( $product_id ) : false;
 
-		if ( ! $product instanceof WC_Product ) {
+		if ( ! $product instanceof WC_Product || ! self::can_edit_post_meta( false, '', $product_id, get_current_user_id() ) ) {
 			return array();
 		}
 
